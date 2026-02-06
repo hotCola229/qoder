@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="RemoteRepositoriesConfiguration">
+    <remote-repository>
+      <option name="id" value="rdc-snapshots" />
+      <option name="name" value="rdc-snapshots" />
+      <option name="url" value="https://mvn-repo.oss-cn-hangzhou.aliyuncs.com/snapshot/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="dictsdc-2024022-dictsdc_2024022-snapshot-maven-local" />
+      <option name="name" value="dictsdc-2024022-dictsdc_2024022-snapshot-maven-local" />
+      <option name="url" value="https://gz01-srdart.srdcloud.cn/maven/dictsdc-2024022/dictsdc_2024022-snapshot-maven-local/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="public-maven-virtual" />
+      <option name="name" value="public-maven-virtual" />
+      <option name="url" value="https://gz01-srdart.srdcloud.cn/maven/public/public-maven-virtual/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="dictsdc-2024022-dictsdc_2024022-release-maven-local" />
+      <option name="name" value="dictsdc-2024022-dictsdc_2024022-release-maven-local" />
+      <option name="url" value="https://gz01-srdart.srdcloud.cn/maven/dictsdc-2024022/dictsdc_2024022-release-maven-local/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Maven Central repository" />
+      <option name="url" value="https://repo1.maven.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="aliyun" />
+      <option name="name" value="aliyun" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="jboss.community" />
+      <option name="name" value="JBoss Community repository" />
+      <option name="url" value="https://repository.jboss.org/nexus/content/repositories/public/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="rdc-releases" />
+      <option name="name" value="rdc-releases" />
+      <option name="url" value="https://mvn-repo.oss-cn-hangzhou.aliyuncs.com/release/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="p26eaeayf0002-p26eaeayf0002-snapshot-maven-local" />
+      <option name="name" value="p26eaeayf0002-snapshot-maven-local" />
+      <option name="url" value="https://gz01-srdart.srdcloud.cn/maven/p26eaeayf0002/p26eaeayf0002-snapshot-maven-local/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="central" />
+      <option name="url" value="http://maven.aliyun.com/nexus/content/groups/public/" />
+    </remote-repository>
+  </component>
+</project>
