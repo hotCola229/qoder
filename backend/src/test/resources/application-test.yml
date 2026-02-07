@@ -1,0 +1,29 @@
+# 测试环境配置
+server:
+  port: 0  # 随机端口
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/test?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: root
+
+# 覆盖第三方配置，指向WireMock
+dict-query:
+  third-party:
+    base-url: http://localhost:18023/
+    app-key: test-app-key
+    app-secret: test-app-secret
+  http:
+    connect-timeout: 2000
+    read-timeout: 3000
+  retry:
+    max-attempts: 3
+    initial-delay: 100
+    multiplier: 1.5
+    max-delay: 500
+  rate-limit:
+    capacity: 100
+    refill-tokens: 100
+    refill-duration: 60

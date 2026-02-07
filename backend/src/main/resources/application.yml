@@ -25,6 +25,32 @@ mybatis-plus:
       # 自动填充策略
       meta-object-handler: com.example.backend.config.MyMetaObjectHandler
 
+# 第三方字典查询接口配置
+dict-query:
+  third-party:
+    base-url: ${DICT_THIRD_PARTY_BASE_URL:http://172.20.4.32:18022/}
+    app-key: ${DICT_THIRD_PARTY_APP_KEY:28dc15bb-2e2c-45e4-b435-525853f69173}
+    app-secret: ${DICT_THIRD_PARTY_APP_SECRET:0e27fdf2820802cdea8e0eb22b695c93}
+  
+  # HTTP客户端配置
+  http:
+    connect-timeout: ${DICT_HTTP_CONNECT_TIMEOUT:5000}
+    read-timeout: ${DICT_HTTP_READ_TIMEOUT:10000}
+  
+  # 重试配置
+  retry:
+    max-attempts: ${DICT_RETRY_MAX_ATTEMPTS:3}
+    initial-delay: ${DICT_RETRY_INITIAL_DELAY:1000}
+    multiplier: ${DICT_RETRY_MULTIPLIER:2.0}
+    max-delay: ${DICT_RETRY_MAX_DELAY:10000}
+  
+  # 限流配置 (Bucket4j)
+  rate-limit:
+    capacity: ${DICT_RATE_LIMIT_CAPACITY:10}
+    refill-tokens: ${DICT_RATE_LIMIT_REFILL_TOKENS:10}
+    refill-duration: ${DICT_RATE_LIMIT_REFILL_DURATION:60}
+    time-unit: ${DICT_RATE_LIMIT_TIME_UNIT:SECONDS}
+
 management:
   endpoints:
     web:

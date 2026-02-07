@@ -1,0 +1,12 @@
+package com.example.backend.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.example.backend.entity.ExternalCallLog;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * 外部调用日志Mapper接口
+ */
+@Mapper
+public interface ExternalCallLogMapper extends BaseMapper<ExternalCallLog> {
+}
