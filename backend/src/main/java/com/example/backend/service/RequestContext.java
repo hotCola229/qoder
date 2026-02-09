@@ -15,7 +15,8 @@ public class RequestContext {
         }
         ctx.put("traceId", traceId);
         ctx.put("userId", userId);
-        ctx.put("payload", new byte[2 * 1024 * 1024]);
+        // 移除大数组payload以避免内存浪费
+        ctx.remove("payload");
     }
 
     public Object read(String key) {
@@ -24,9 +25,6 @@ public class RequestContext {
     }
 
     public void reset() {
-        Map<String, Object> ctx = LOCAL.get();
-        if (ctx != null) {
-            ctx.clear();
-        }
+        LOCAL.remove();
     }
 }
