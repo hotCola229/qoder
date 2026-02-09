@@ -4,9 +4,9 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.backend.dto.*;
 import com.example.backend.entity.Project;
-import com.example.backend.exception.BusinessException;
-import com.example.backend.exception.ErrorCode;
 import com.example.backend.service.ProjectService;
+import com.example.backend.util.ResponseBuilder;
+import com.example.backend.vo.ProjectVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -31,34 +31,25 @@ public class ProjectController {
      * 创建项目
      */
     @PostMapping
-    public ApiResponse<Project> createProject(@Valid @RequestBody ProjectCreateRequest request) {
+    public ApiResponse<ProjectVO> createProject(@Valid @RequestBody ProjectCreateRequest request) {
         log.info("创建项目请求: {}", request);
         
         Project project = new Project();
         BeanUtils.copyProperties(request, project);
         
-        projectService.save(project);
-        
-        // 查询完整信息返回
-        Project savedProject = projectService.getById(project.getId());
-        return ApiResponse.success(savedProject);
+        ProjectVO result = projectService.createProject(project);
+        return ResponseBuilder.success(result);
     }
 
     /**
      * 根据ID获取项目详情
      */
     @GetMapping("/{id}")
-    public ApiResponse<Project> getProjectById(@PathVariable Long id) {
+    public ApiResponse<ProjectVO> getProjectById(@PathVariable Long id) {
         log.info("查询项目详情，ID: {}", id);
         
-        Project project = projectService.getById(id);
-        
-        // 检查项目是否存在且未被逻辑删除
-        if (project == null || project.getDeleted() == 1) {
-            throw new BusinessException(ErrorCode.PROJECT_NOT_FOUND);
-        }
-        
-        return ApiResponse.success(project);
+        ProjectVO projectVO = projectService.getProjectVOById(id);
+        return ResponseBuilder.success(projectVO);
     }
 
     /**
@@ -72,32 +63,23 @@ public class ProjectController {
         Page<Project> page = new Page<>(pageRequest.getPage(), pageRequest.getSize());
         IPage<Project> result = projectService.pageProjects(page, pageRequest.getKeyword());
         
-        return ApiResponse.success(result);
+        return ResponseBuilder.success(result);
     }
 
     /**
      * 更新项目
      */
     @PutMapping("/{id}")
-    public ApiResponse<Project> updateProject(@PathVariable Long id, 
-                                             @Valid @RequestBody ProjectUpdateRequest request) {
+    public ApiResponse<ProjectVO> updateProject(@PathVariable Long id, 
+                                               @Valid @RequestBody ProjectUpdateRequest request) {
         log.info("更新项目，ID: {}, 请求: {}", id, request);
-        
-        // 检查项目是否存在且未被逻辑删除
-        Project existingProject = projectService.getById(id);
-        if (existingProject == null || existingProject.getDeleted() == 1) {
-            throw new BusinessException(ErrorCode.PROJECT_NOT_FOUND);
-        }
         
         Project project = new Project();
         BeanUtils.copyProperties(request, project);
         project.setId(id);
         
-        projectService.updateById(project);
-        
-        // 查询完整信息返回
-        Project updatedProject = projectService.getById(id);
-        return ApiResponse.success(updatedProject);
+        ProjectVO result = projectService.updateProject(project);
+        return ResponseBuilder.success(result);
     }
 
     /**
@@ -107,15 +89,11 @@ public class ProjectController {
     public ApiResponse<Void> deleteProject(@PathVariable Long id) {
         log.info("删除项目，ID: {}", id);
         
-        // 检查项目是否存在且未被逻辑删除
-        Project project = projectService.getById(id);
-        if (project == null || project.getDeleted() == 1) {
-            throw new BusinessException(ErrorCode.PROJECT_NOT_FOUND);
+        boolean result = projectService.deleteProject(id);
+        if (result) {
+            return ResponseBuilder.success();
+        } else {
+            return ResponseBuilder.error(500, "删除项目失败");
         }
-        
-        // 逻辑删除（MyBatis-Plus会自动更新deleted字段和updatedAt字段）
-        projectService.removeById(id);
-        
-        return ApiResponse.success();
     }
 }

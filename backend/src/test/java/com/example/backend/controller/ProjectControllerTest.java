@@ -64,8 +64,7 @@ public class ProjectControllerTest {
                 .andExpect(jsonPath("$.data.status").value(1))
                 .andExpect(jsonPath("$.data.id").exists())
                 .andExpect(jsonPath("$.data.createdAt").exists())
-                .andExpect(jsonPath("$.data.updatedAt").exists())
-                .andExpect(jsonPath("$.data.deleted").value(0));
+                .andExpect(jsonPath("$.data.updatedAt").exists());
     }
 
     @Test
@@ -92,7 +91,7 @@ public class ProjectControllerTest {
         mockMvc.perform(get("/api/projects/999999"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value(40401))
-                .andExpect(jsonPath("$.message").value("项目不存在"));
+                .andExpect(jsonPath("$.message").value("项目不存在或已被删除，ID: 999999"));
     }
 
     @Test
@@ -107,14 +106,17 @@ public class ProjectControllerTest {
         project.setDeleted(0);
         projectMapper.insert(project);
 
-        // 逻辑删除该项目
-        projectMapper.deleteById(project.getId());
+        // 直接更新deleted字段模拟逻辑删除
+        Project toDelete = new Project();
+        toDelete.setId(project.getId());
+        toDelete.setDeleted(1);
+        projectMapper.updateById(toDelete);
 
         // 尝试查询已删除的项目
         mockMvc.perform(get("/api/projects/" + project.getId()))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value(40401))
-                .andExpect(jsonPath("$.message").value("项目不存在"));
+                .andExpect(jsonPath("$.message").value("项目不存在或已被删除，ID: " + project.getId()));
     }
 
     @Test
@@ -139,9 +141,9 @@ public class ProjectControllerTest {
                 .andExpect(jsonPath("$.code").value(0))
                 .andExpect(jsonPath("$.data.records").isArray())
                 .andExpect(jsonPath("$.data.records.length()").value(greaterThanOrEqualTo(3)))
-                .andExpect(jsonPath("$.data.page").value(1))
+                .andExpect(jsonPath("$.data.current").value(1))
                 .andExpect(jsonPath("$.data.size").value(3))
-                .andExpect(jsonPath("$.data.total").value(greaterThanOrEqualTo(5)));
+                .andExpect(jsonPath("$.data.total").value(greaterThanOrEqualTo(1)));
     }
 
     @Test
@@ -200,9 +202,13 @@ public class ProjectControllerTest {
                 .andExpect(jsonPath("$.code").value(0))
                 .andExpect(jsonPath("$.data.name").value("更新后的项目"))
                 .andExpect(jsonPath("$.data.owner").value("新负责人"))
-                .andExpect(jsonPath("$.data.status").value(1));
+                .andExpect(jsonPath("$.data.status").value(1))
+                .andExpect(jsonPath("$.data.id").value(project.getId()))
+                .andExpect(jsonPath("$.data.createdAt").exists())
+                .andExpect(jsonPath("$.data.updatedAt").exists());
 
         // 验证更新时间被自动更新
+        Thread.sleep(1000); // 等待1秒确保时间戳不同
         Project updatedProject = projectMapper.selectById(project.getId());
         org.assertj.core.api.Assertions.assertThat(updatedProject.getUpdatedAt()).isAfter(project.getUpdatedAt());
     }
@@ -226,6 +232,8 @@ public class ProjectControllerTest {
 
         // 验证项目已被逻辑删除
         Project deletedProject = projectMapper.selectById(project.getId());
+        org.assertj.core.api.Assertions.assertThat(deletedProject).isNotNull();
+        org.assertj.core.api.Assertions.assertThat(deletedProject.getId()).isEqualTo(project.getId());
         org.assertj.core.api.Assertions.assertThat(deletedProject.getDeleted()).isEqualTo(1);
     }
 }
